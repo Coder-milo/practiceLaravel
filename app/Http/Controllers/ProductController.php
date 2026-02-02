@@ -17,7 +17,7 @@ class ProductController extends Controller
         if (auth()->user()->role === 'admin') {
             $products = Product::with('user')->get();
         } else {
-            $products = Product::where('user_id', auth()->id())->get();
+            $products = Product::where('user_id', auth()->id())->with('user')->get();
         }
 
         return Inertia::render('Products/Index', [

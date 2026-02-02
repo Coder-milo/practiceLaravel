@@ -24,6 +24,15 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->configurePolicies();
+    }
+
+    protected function configurePolicies(): void
+    {
+        \Illuminate\Support\Facades\Gate::policy(
+            \App\Models\Product::class,
+            \App\Policies\ProductPolicy::class
+        );
     }
 
     protected function configureDefaults(): void

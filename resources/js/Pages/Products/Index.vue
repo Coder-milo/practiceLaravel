@@ -97,6 +97,7 @@ const closeModal = () => {
                         <thead>
                             <tr>
                                 <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                <th v-if="$page.props.auth.user.role === 'admin'" class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Owner</th>
                                 <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
                                 <th class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
                                 <th class="px-6 py-3 bg-gray-50 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
@@ -105,6 +106,11 @@ const closeModal = () => {
                         <tbody class="bg-white divide-y divide-gray-200">
                             <tr v-for="product in products" :key="product.id">
                                 <td class="px-6 py-4 whitespace-nowrap">{{ product.name }}</td>
+                                <td v-if="$page.props.auth.user.role === 'admin'" class="px-6 py-4 whitespace-nowrap">
+                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full" :class="product.user_id === $page.props.auth.user.id ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800'">
+                                        {{ product.user ? product.user.name : 'Unknown' }}
+                                    </span>
+                                </td>
                                 <td class="px-6 py-4">{{ product.description }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap">${{ product.price }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
@@ -113,7 +119,7 @@ const closeModal = () => {
                                 </td>
                             </tr>
                             <tr v-if="products.length === 0">
-                                <td colspan="4" class="px-6 py-4 text-center text-gray-500">No products found.</td>
+                                <td :colspan="$page.props.auth.user.role === 'admin' ? 5 : 4" class="px-6 py-4 text-center text-gray-500">No products found.</td>
                             </tr>
                         </tbody>
                     </table>
